@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHINCHINA Ingeniería & Construcción E.I.R.L.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0f172a;
+            --secondary-blue: #1e293b;
+            --accent-blue: #3b82f6;
+            --primary-green: #16a34a;
+            --secondary-green: #22c55e;
+            --accent-yellow: #eab308;
+            --bright-yellow: #fbbf24;
+            --white: #ffffff;
+            --light-gray: #f1f5f9;
+            --dark-gray: #334155;
+            --gradient-1: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #16a34a 100%);
+            --gradient-2: linear-gradient(45deg, #3b82f6 0%, #22c55e 50%, #eab308 100%);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        /* Modern Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            overflow: hidden;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .logo-text {
+            color: white;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section - Diagonal Split Design */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-2);
+            transform: skewX(-15deg);
+            opacity: 0.9;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, white, var(--bright-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(234, 179, 8, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transform: rotate(5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        /* Services Section - Card Slider Style */
+        .services {
+            padding: 6rem 2rem;
+            background: var(--light-gray);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(180deg, var(--primary-blue) 0%, transparent 100%);
+            transform: skewY(-2deg);
+            transform-origin: top left;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            line-height: 1.7;
+            color: var(--dark-gray);
+        }
+
+        /* About Section - Split Layout */
+        .about {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .about-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .about-cards {
+            position: relative;
+        }
+
+        .floating-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .floating-card:nth-child(2) {
+            margin-left: 2rem;
+            border-left-color: var(--accent-blue);
+        }
+
+        .floating-card:nth-child(3) {
+            margin-left: 4rem;
+            border-left-color: var(--accent-yellow);
+        }
+
+        /* Contact Section - Modern Form */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--gradient-1);
+            color: white;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .contact-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-yellow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--bright-yellow);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Admin Panel for Logo and Photos */
+        .admin-panel {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 999;
+            color: white;
+            width: 300px;
+            transform: translateX(320px);
+            transition: transform 0.3s ease;
+            display: none;
+        }
+
+        .admin-panel.open {
+            transform: translateX(0);
+        }
+
+        .admin-toggle {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .admin-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .admin-toggle.visible {
+            display: block;
+        }
+
+        .admin-panel.visible {
+            display: block;
+        }
+
+        /* Login Modal */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-modal.show {
+            display: flex;
+        }
+
+        .login-form {
+            background: var(--gradient-1);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            min-width: 400px;
+            text-align: center;
+        }
+
+        .login-form h3 {
+            color: var(--accent-yellow);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+        }
+
+        .login-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .login-btn:hover {
+            background: var(--bright-yellow);
+        }
+
+        .login-cancel {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .login-cancel:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .admin-logout {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(239, 68, 68, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .admin-logout:hover {
+            background: rgba(239, 68, 68, 1);
+        }
+
+        .security-notice {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            z-index: 1500;
+            display: none;
+        }
+
+        .security-notice.show {
+            display: block;
+            animation: slideInUp 0.5s ease;
+        }
+
+        /* Admin access indicator */
+        .admin-indicator {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 1100;
+            display: none;
+        }
+
+        .admin-indicator.show {
+            display: block;
+        }
+
+        .admin-section {
+            margin-bottom: 2rem;
+        }
+
+        .admin-section h4 {
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .file-input {
+            width: 100%;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-input::file-selector-button {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .current-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projects Gallery */
+        .projects {
+            padding: 6rem 2rem;
+            background: white;
+            position: relative;
+        }
+
+        .projects::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(180deg, var(--light-gray) 0%, transparent 100%);
+            transform: skewY(2deg);
+            transform-origin: top left;
+        }
+
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-category {
+            color: var(--accent-yellow);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        .upload-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-yellow);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--accent-yellow);
+            background: rgba(234, 179, 8, 0.1);
+        }
+
+        .projects-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--dark-gray);
+        }
+
+        .projects-empty h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .admin-btn {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .admin-btn:hover {
+            background: var(--bright-yellow);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .delete-btn {
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .footer-info {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-container,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideInUp 0.8s ease forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-form">
+            <h3>🔐 Acceso de Administrador</h3>
+            <p style="opacity: 0.8; margin-bottom: 2rem;">Ingresa las credenciales para acceder al panel de administración</p>
+            
+            <input type="text" id="adminUser" class="login-input" placeholder="Usuario" autocomplete="username">
+            <input type="password" id="adminPass" class="login-input" placeholder="Contraseña" autocomplete="current-password">
+            
+            <button class="login-btn" onclick="attemptLogin()">Iniciar Sesión</button>
+            <button class="login-btn login-cancel" onclick="closeLoginModal()">Cancelar</button>
+            
+            <div id="loginError" style="color: #ef4444; margin-top: 1rem; display: none;">
+                ❌ Credenciales incorrectas
+            </div>
+            
+            <div style="margin-top: 2rem; font-size: 0.7rem; opacity: 0.6;">
+                <p>🔒 Área restringida solo para administradores</p>
+                <p>Acceso autorizado únicamente</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Notice -->
+    <div class="security-notice" id="securityNotice">
+        ✅ Sesión de administrador iniciada
+    </div>
+
+    <!-- Admin Indicator -->
+    <div class="admin-indicator" id="adminIndicator">
+        👨‍💼 Modo Admin
+    </div>
+
+    <!-- Admin Panel -->
+    <button class="admin-toggle" id="adminToggle" onclick="toggleAdminPanel()">⚙️</button>
+    <div class="admin-panel" id="adminPanel">
+        <button class="admin-logout" onclick="logout()" title="Cerrar sesión de admin">×</button>
+        <div class="admin-section">
+            <h4>Logo de la Empresa</h4>
+            <div id="currentLogo" style="margin-bottom: 1rem;">
+                <div style="font-size: 0.8rem; opacity: 0.8;">Logo actual: Texto "C"</div>
+            </div>
+            <input type="file" id="logoInput" class="file-input" accept="image/*" onchange="updateLogo(event)">
+            <div style="font-size: 0.7rem; opacity: 0.7; margin-top: 0.5rem;">
+                Recomendado: 200x200px, PNG/JPG
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h4>Agregar Proyecto</h4>
+            <div class="upload-zone" onclick="document.getElementById('projectInput').click()" 
+                 ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                <div>📁 Subir imagen del proyecto</div>
+                <div style="font-size: 0.8rem; opacity: 0.7;">Arrastra aquí o haz clic</div>
+            </div>
+            <input type="file" id="projectInput" style="display: none;" accept="image/*" onchange="addProject(event)">
+            
+            <input type="text" id="projectTitle" placeholder="Título del proyecto" 
+                   style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; color: white;">
+            
+            <select id="projectCategory" style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; color: white;">
+                <option value="">Seleccionar categoría</option>
+                <option value="edificaciones">Edificaciones</option>
+                <option value="viales">Obras Viales</option>
+                <option value="hidraulicas">Obras Hidráulicas</option>
+                <option value="consultoria">Consultoría</option>
+            </select>
+            
+            <textarea id="projectDescription" placeholder="Descripción del proyecto..." 
+                     style="width: 100%; padding: 0.5rem; height: 60px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; color: white; resize: vertical;"></textarea>
+            
+            <button class="admin-btn" onclick="clearProjectForm()">Limpiar Formulario</button>
+        </div>
+
+        <div class="admin-section">
+            <h4>Gestión</h4>
+            <button class="admin-btn" onclick="exportData()">Exportar Datos</button>
+            <button class="admin-btn" onclick="clearAllProjects()" style="background: #ef4444; color: white; margin-top: 0.5rem;">
+                Eliminar Todos los Proyectos
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-container">
+                <div class="logo-icon" id="logoIcon">C</div>
+                <div class="logo-text">
+                    <div class="logo-main">CHINCHINA</div>
+                    <div class="logo-sub">Engineering & Construction</div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Construimos el Futuro</h1>
+                <p class="hero-subtitle">
+                    Somos CHINCHINA INGENIERIA & CONSTRUCCION E.I.R.L., 
+                    especialistas en edificaciones, obras viales, hidráulicas y consultoría de ingeniería. 
+                    Transformamos ideas en realidades sólidas.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contacto" class="btn-primary">
+                        Solicitar Cotización
+                        <span>→</span>
+                    </a>
+                    <a href="#servicios" class="btn-secondary">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <h3 style="color: var(--accent-yellow); margin-bottom: 1rem;">Proyectos de Calidad</h3>
+                    <p style="margin-bottom: 1rem;">✓ Edificaciones Residenciales</p>
+                    <p style="margin-bottom: 1rem;">✓ Infraestructura Vial</p>
+                    <p style="margin-bottom: 1rem;">✓ Sistemas Hidráulicos</p>
+                    <p>✓ Consultoría Especializada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services">
+        <div class="section-header">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-subtitle">
+                Ofrecemos soluciones integrales en construcción e ingeniería con los más altos estándares de calidad
+            </p>
+        </div>
+        <div class="services-container">
+            <div class="service-card animate-slide-up">
+                <div class="service-icon">🏗️</div>
+                <h3>Ejecución de Edificaciones</h3>
+                <p>Construcción de proyectos residenciales, comerciales e industriales con tecnología de vanguardia y acabados de primera calidad.</p>
+            </div>
+            <div class="service-card animate-slide-up">
+                <div class="service-icon">🛣️</div>
+                <h3>Obras Viales</h3>
+                <p>Desarrollo de infraestructura vial completa: carreteras, puentes, pavimentación y sistemas de drenaje para conectar comunidades.</p>
+            </div>
+            <div class="service-card animate-slide-up">
+                <div class="service-icon">💧</div>
+                <h3>Obras Hidráulicas</h3>
+                <p>Sistemas integrales de agua potable, alcantarillado, irrigación y control de aguas para el desarrollo sostenible.</p>
+            </div>
+            <div class="service-card animate-slide-up">
+                <div class="service-icon">📊</div>
+                <h3>Consultoría de Ingeniería</h3>
+                <p>Asesoramiento técnico especializado, estudios de factibilidad, supervisión de obras y gestión integral de proyectos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Gallery Section -->
+    <section id="proyectos" class="projects">
+        <div class="projects-container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestros Proyectos</h2>
+                <p class="section-subtitle">
+                    Descubre algunos de nuestros trabajos más destacados en construcción e ingeniería
+                </p>
+            </div>
+            <div class="gallery-grid" id="projectsGallery">
+                <!-- Los proyectos se mostrarán aquí dinámicamente -->
+                <div class="projects-empty" id="emptyState">
+                    <h3>¡Próximamente!</h3>
+                    <p>Estamos preparando nuestra galería de proyectos.<br>
+                    Usa el panel de administración (⚙️) para agregar las primeras imágenes de tus proyectos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>Sobre Nosotros</h2>
+                <div class="about-text">
+                    <p><strong>CHINCHINA INGENIERIA & CONSTRUCCION E.I.R.L.</strong> es una empresa líder en el sector de la construcción e ingeniería, comprometida con la excelencia, innovación y sostenibilidad en cada proyecto.</p>
+                    
+                    <p>Con sede en Sicuani, Canchis, Cusco, hemos establecido nuestra presencia como una empresa confiable y técnicamente competente, dedicada a brindar soluciones integrales que superan las expectativas de nuestros clientes.</p>
+                    
+                    <p>Nuestro equipo multidisciplinario de ingenieros y profesionales altamente calificados garantiza la entrega de proyectos de alta calidad, cumpliendo estrictamente con plazos y presupuestos establecidos.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Proyectos Completados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Clientes Satisfechos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Soporte Técnico</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="about-cards">
+                    <div class="floating-card">
+                        <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">Calidad Certificada</h4>
+                        <p>Cumplimos con todas las normativas técnicas y de seguridad</p>
+                    </div>
+                    <div class="floating-card">
+                        <h4 style="color: var(--accent-blue); margin-bottom: 0.5rem;">Tecnología Avanzada</h4>
+                        <p>Utilizamos las últimas herramientas y metodologías</p>
+                    </div>
+                    <div class="floating-card">
+                        <h4 style="color: var(--accent-yellow); margin-bottom: 0.5rem;">Compromiso Total</h4>
+                        <p>Garantizamos resultados excepcionales en cada proyecto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2>¿Listo para tu próximo proyecto?</h2>
+                <p style="font-size: 1.2rem; opacity: 0.9;">Contáctanos y convierte tu visión en realidad</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 style="color: var(--bright-yellow); margin-bottom: 2rem; font-size: 1.5rem;">Información de Contacto</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4 style="color: var(--bright-yellow); margin-bottom: 0.5rem;">Oficina Principal</h4>
+                            <p>Pj. Qolqa Pampa Nro. S/n<br>
+                            Asc. Luz de Copacabana<br>
+                            Sicuani, Canchis, Cusco, Perú</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <h4 style="color: var(--bright-yellow); margin-bottom: 0.5rem;">Teléfono</h4>
+                            <p>925 430 807<br>
+                            <small>Disponible 24/7 para emergencias</small></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4 style="color: var(--bright-yellow); margin-bottom: 0.5rem;">Email</h4>
+                            <p>chinchina.e.i.r.l.11@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🆔</div>
+                        <div>
+                            <h4 style="color: var(--bright-yellow); margin-bottom: 0.5rem;">RUC</h4>
+                            <p>20610362312<br>
+                            <small>Empresa Individual de Responsabilidad Limitada</small></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="color: var(--bright-yellow); margin-bottom: 2rem; font-size: 1.5rem;">Solicitar Información</h3>
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre Completo</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="empresa">Empresa</label>
+                                <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefono">Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="+51 999 999 999">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="servicio">Servicio de Interés</label>
+                            <select id="servicio" name="servicio" required>
+                                <option value="">Seleccione un servicio</option>
+                                <option value="edificaciones">Ejecución de Edificaciones</option>
+                                <option value="viales">Obras Viales</option>
+                                <option value="hidraulicas">Obras Hidráulicas</option>
+                                <option value="consultoria">Consultoría de Ingeniería</option>
+                                <option value="multiple">Múltiples Servicios</option>
+                            </select>
